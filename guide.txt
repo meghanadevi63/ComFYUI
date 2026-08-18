@@ -1,0 +1,56 @@
+1. Start ComfyUI again
+
+If you stopped ComfyUI, open the terminal and run:
+
+cd ~/ComfyUI
+source venv/bin/activate
+python main.py --listen 0.0.0.0
+
+Then open the ComfyUI address in your browser, usually:
+
+http://127.0.0.1:8188
+2. Load your saved workflow
+
+In ComfyUI:
+
+Menu → Open/Load Workflow
+
+Then select:
+
+/home/ocr/ComfyUI/user/default/workflows/flux_schnell_image_generation.json
+
+Or use the backup you created:
+
+/home/ocr/flux_schnell_image_generation.json
+
+Your entire workflow will come back:
+
+FLUX GGUF
+   ↓
+ModelSamplingFlux
+   ↓
+KSampler
+   ↓
+VAE Decode
+   ↓
+Save Image
+
+
+CLIP + T5
+   ↓
+Prompt
+   ↓
+FluxGuidance
+   ↓
+KSampler
+
+3. Change only the prompt
+
+Once loaded, go to your CLIP Text Encode (Prompt) node and replace the existing text.
+
+For example:
+
+A beautiful mountain landscape with snow-covered peaks,
+a clear blue lake, cinematic lighting, highly detailed
+
+Then click Queue Prompt.
